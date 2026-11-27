@@ -4,7 +4,7 @@
 
 This project investigates whether machine learning can predict customer churn in a telecommunications company using customer demographic, service and account information.
 
-The project is part of the CT4101 Machine Learning Portfolio Project at the University of Galway.
+The project was completed for the CT4101 Machine Learning Portfolio Project at the University of Galway.
 
 ## Dataset
 
@@ -13,52 +13,71 @@ The project uses the IBM Telco Customer Churn dataset, containing 7,043 customer
 Dataset source: https://github.com/IBM/telco-customer-churn-on-icp4d
 
 The target variable is `Churn`:
+
 - 0 = Customer stayed
 - 1 = Customer left
 
-The customer ID is excluded from the predictive features.
+The `customerID` column is excluded from the predictive features.
 
-## Milestone 2 — Data Preparation and Baseline
+The dataset is downloaded automatically by the notebook. An internet connection is required.
 
-The following work has been completed:
+## Data Preparation
 
-- Loaded and explored the dataset.
-- Checked data types and missing values.
-- Checked for duplicate records.
-- Examined the churn distribution and numerical outliers.
-- Converted `TotalCharges` into a numeric column.
-- Identified 11 missing `TotalCharges` values.
-- Converted the target variable into 0 and 1.
-- Created an 80/20 stratified training and testing split.
-- Defined a preprocessing pipeline for numerical and categorical features.
-- Trained and evaluated a majority-class Dummy Classifier.
+The following preprocessing steps were performed:
 
-## Baseline Model Results
+- Converted `TotalCharges` into numerical data and identified 11 missing values.
+- Checked for duplicate records and examined the target distribution.
+- Converted the churn target into binary values.
+- Split the dataset into 80% training and 20% testing data using stratified sampling.
+- Used median imputation and standardisation for numerical features.
+- Used most-frequent imputation and one-hot encoding for categorical features.
+- Combined preprocessing and model training into pipelines.
 
-| Metric | Result |
-|---|---|
-| Accuracy | 0.7346 |
-| Precision | 0.0000 |
-| Recall | 0.0000 |
-| F1-score | 0.0000 |
-| ROC-AUC | 0.5000 |
+## Machine Learning Models
 
-The baseline model predicts that every customer will stay. Although it achieves approximately 73.46% accuracy, it fails to identify customers who actually churn.
+Four classification models were evaluated:
+
+1. Dummy Classifier (baseline)
+2. Logistic Regression
+3. Decision Tree
+4. Random Forest
+
+Model performance was evaluated using accuracy, precision, recall, F1-score and ROC-AUC.
+
+Five-fold stratified cross-validation was used to compare the learned models on the training data.
+
+GridSearchCV was also used to investigate different regularisation settings for Logistic Regression.
+
+## Model Results
+
+| Model | Accuracy | F1-score | ROC-AUC |
+|---|---:|---:|---:|
+| Dummy Classifier | 0.7346 | 0.0000 | 0.5000 |
+| Logistic Regression | 0.8055 | 0.6040 | 0.8419 |
+| Decision Tree | 0.7984 | 0.5989 | 0.8303 |
+| Random Forest | 0.8020 | 0.5792 | 0.8389 |
+| Tuned Logistic Regression | 0.8006 | 0.5933 | 0.8406 |
+
+Logistic Regression achieved the highest mean cross-validation F1-score among the three initial learned models.
+
+Hyperparameter tuning selected `C = 100`, but the tuned model did not improve the test F1-score.
+
+The initial test results were examined before cross-validation and tuning, so the final test comparison should be interpreted with this limitation in mind.
+
+## Error Analysis and Responsible Machine Learning
+
+The original Logistic Regression model failed to identify 165 of the 374 customers who actually churned in the test dataset.
+
+The project includes confusion matrices, model interpretability analysis, discussion of prediction errors, privacy, fairness, and limitations.
+
+The models are experimental and are not recommended for real-world deployment without further validation.
 
 ## Running the Project
 
-1. Download or clone this GitHub repository.
+1. Download or clone this repository.
 2. Install the required Python packages using `pip install -r requirements.txt`.
-3. Open `notebooks/customer_churn_milestone2.ipynb` in Google Colab or Jupyter Notebook.
-4. Run all notebook cells from top to bottom.
-5. The notebook automatically downloads the IBM Telco Customer Churn dataset, performs data exploration and preprocessing, trains the baseline model and generates evaluation results.
+3. Open `notebooks/customer_churn_final.ipynb` in Google Colab or Jupyter Notebook.
+4. Run all cells from top to bottom.
+5. The notebook downloads the dataset, performs preprocessing, trains the models and generates the evaluation results and visualisations.
 
 An internet connection is required to download the dataset.
-
-## Next Steps
-
-In Milestone 3, Logistic Regression, Decision Tree and Random Forest models will be trained and compared against the baseline.
-
-## Assistance Declaration
-
-Generative AI (ChatGPT) was used to assist with code development, explanations, project documentation and interpretation of results. The project workflow and outputs are being reviewed and tested by the student.
